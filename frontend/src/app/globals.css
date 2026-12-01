@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* System font stacks, not Google Fonts — keeps `next build` free of any
+     network dependency, which matters in locked-down CI/CD and air-gapped
+     Docker builds. Space Grotesk-esque tracking is approximated with
+     letter-spacing on display text instead. */
+  --font-display: -apple-system, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-body: -apple-system, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-950 text-mist-100 font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-signal/30 text-mist-100;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-signal;
+  }
+}
+
+@layer components {
+  .grid-backdrop {
+    background-image: theme("backgroundImage.grid-overlay");
+    background-size: theme("backgroundSize.grid");
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  .panel {
+    @apply bg-ink-800/80 border border-ink-600 rounded-lg backdrop-blur-sm;
+  }
+
+  .font-display {
+    letter-spacing: -0.01em;
+  }
+}
